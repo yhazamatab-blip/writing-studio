@@ -848,9 +848,15 @@ rt {
   padding: 0.5rem 0.7rem;
   font-size: 0.83rem;
   font-family: var(--font-sans);
-  resize: none;
+  resize: vertical;
   outline: none;
+  min-height: 50px;
+  max-height: 300px;
   height: 50px;
+}
+
+#ai-input-text.expanded {
+  height: 180px;
 }
 
 #ai-input-text:focus {

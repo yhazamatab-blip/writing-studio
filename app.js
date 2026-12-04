@@ -737,6 +737,14 @@ function setupEventListeners() {
 
   // AI Chat Send & Quick Action
   elements.btnSendAi.onclick = handleAiSend;
+
+  const btnToggleAiInputSize = document.getElementById("btn-toggle-ai-input-size");
+  if (btnToggleAiInputSize) {
+    btnToggleAiInputSize.onclick = () => {
+      const isExpanded = elements.aiInputText.classList.toggle("expanded");
+      elements.aiInputText.style.height = isExpanded ? "180px" : "50px";
+    };
+  }
   const chkEnterToSend = document.getElementById("chk-enter-to-send");
   if (chkEnterToSend) {
     chkEnterToSend.checked = Boolean(appData.globalSettings.enterToSend);
