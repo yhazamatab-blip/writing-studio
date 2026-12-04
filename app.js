@@ -889,15 +889,15 @@ function updateViewMode() {
   const toolBtns = document.querySelectorAll(".editor-tools .tool-btn");
   if (isMobile) {
     if (mode === "preview") {
-      if (toggleWritingBtn) toggleWritingBtn.style.display = "inline-flex";
-      toolBtns.forEach(b => b.style.display = "none");
+      if (toggleWritingBtn) toggleWritingBtn.style.setProperty("display", "inline-flex", "important");
+      toolBtns.forEach(b => b.style.setProperty("display", "none", "important"));
     } else {
-      if (toggleWritingBtn) toggleWritingBtn.style.display = "none";
-      toolBtns.forEach(b => b.style.display = "");
+      if (toggleWritingBtn) toggleWritingBtn.style.setProperty("display", "none", "important");
+      toolBtns.forEach(b => b.style.setProperty("display", "", ""));
     }
   } else {
-    if (toggleWritingBtn) toggleWritingBtn.style.display = "";
-    toolBtns.forEach(b => b.style.display = "");
+    if (toggleWritingBtn) toggleWritingBtn.style.setProperty("display", "", "");
+    toolBtns.forEach(b => b.style.setProperty("display", "", ""));
   }
 }
 
