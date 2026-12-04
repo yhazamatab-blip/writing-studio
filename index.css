@@ -1187,11 +1187,11 @@ rt {
   .editor-tools .tool-divider {
     display: none;
   }
-  /* 執筆画面: 縦書き/横書きボタンを消し、ルビ〜……を左寄せ、コピーを右寄せ */
-  body[data-view-mode="editor"] #btn-toggle-writing-mode {
+  /* 執筆画面（および初期split状態）: 縦書き/横書きボタンを消し、ルビ〜……を左寄せ、コピーを右寄せ */
+  #btn-toggle-writing-mode {
     display: none !important;
   }
-  body[data-view-mode="editor"] #btn-copy-body {
+  #btn-copy-body {
     margin-left: auto;
   }
   /* プレビュー画面: ルビ〜コピーを消し、縦書き/横書きボタンのみ表示 */
