@@ -1179,6 +1179,21 @@ rt {
    Responsive Layout (Smartphones: <= 768px)
    ============================================== */
 @media (max-width: 768px) {
+  /* スマホ版執筆画面のツールバー調整 */
+  #btn-toggle-writing-mode {
+    display: none !important;
+  }
+  .editor-tools {
+    width: 100%;
+    justify-content: flex-start;
+  }
+  .editor-tools .tool-divider {
+    display: none;
+  }
+  #btn-copy-body {
+    margin-left: auto;
+  }
+
   /* Prevent iOS Safari auto-zoom on text focus */
   input, textarea, select {
     font-size: 16px !important;
