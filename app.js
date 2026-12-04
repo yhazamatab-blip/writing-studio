@@ -859,9 +859,15 @@ function setMobileView(viewName) {
   });
 
   // Action based on view
+  const toggleWritingBtn = document.getElementById("btn-toggle-writing-mode");
+  const toolBtns = document.querySelectorAll(".editor-tools .tool-btn");
   if (viewName === "editor") {
+    if (toggleWritingBtn) toggleWritingBtn.style.setProperty("display", "none", "important");
+    toolBtns.forEach(b => b.style.setProperty("display", "", ""));
     setTimeout(() => elements.mainEditor?.focus(), 50);
   } else if (viewName === "preview") {
+    if (toggleWritingBtn) toggleWritingBtn.style.setProperty("display", "inline-flex", "important");
+    toolBtns.forEach(b => b.style.setProperty("display", "none", "important"));
     updatePreviewHTML(elements.mainEditor.value);
   }
 }
