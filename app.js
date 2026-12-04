@@ -859,15 +859,9 @@ function setMobileView(viewName) {
   });
 
   // Action based on view
-  const toggleWritingBtn = document.getElementById("btn-toggle-writing-mode");
-  const toolBtns = document.querySelectorAll(".editor-tools .tool-btn");
   if (viewName === "editor") {
-    if (toggleWritingBtn) toggleWritingBtn.style.setProperty("display", "none", "important");
-    toolBtns.forEach(b => b.style.setProperty("display", "", ""));
     setTimeout(() => elements.mainEditor?.focus(), 50);
   } else if (viewName === "preview") {
-    if (toggleWritingBtn) toggleWritingBtn.style.setProperty("display", "inline-flex", "important");
-    toolBtns.forEach(b => b.style.setProperty("display", "none", "important"));
     updatePreviewHTML(elements.mainEditor.value);
   }
 }
@@ -876,7 +870,6 @@ function setMobileView(viewName) {
 function updateViewMode() {
   const proj = getCurrentProject();
   const mode = proj.viewMode || "split";
-  document.body.dataset.viewMode = mode;
   if (mode === "editor") {
     elements.editorPane.style.display = "flex";
     elements.previewPane.style.display = "none";
@@ -887,23 +880,6 @@ function updateViewMode() {
     // Split Mode
     elements.editorPane.style.display = "flex";
     elements.previewPane.style.display = "flex";
-  }
-
-  // スマホ版ツールバーの出し分け
-  const isMobile = window.innerWidth <= 768;
-  const toggleWritingBtn = document.getElementById("btn-toggle-writing-mode");
-  const toolBtns = document.querySelectorAll(".editor-tools .tool-btn");
-  if (isMobile) {
-    if (mode === "preview") {
-      if (toggleWritingBtn) toggleWritingBtn.style.setProperty("display", "inline-flex", "important");
-      toolBtns.forEach(b => b.style.setProperty("display", "none", "important"));
-    } else {
-      if (toggleWritingBtn) toggleWritingBtn.style.setProperty("display", "none", "important");
-      toolBtns.forEach(b => b.style.setProperty("display", "", ""));
-    }
-  } else {
-    if (toggleWritingBtn) toggleWritingBtn.style.setProperty("display", "", "");
-    toolBtns.forEach(b => b.style.setProperty("display", "", ""));
   }
 }
 
