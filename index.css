@@ -1179,10 +1179,7 @@ rt {
    Responsive Layout (Smartphones: <= 768px)
    ============================================== */
 @media (max-width: 768px) {
-  /* スマホ版執筆画面のツールバー調整 */
-  #btn-toggle-writing-mode {
-    display: none !important;
-  }
+  /* スマホ版執筆画面・プレビュー画面のツールバー調整 */
   .editor-tools {
     width: 100%;
     justify-content: flex-start;
@@ -1190,8 +1187,19 @@ rt {
   .editor-tools .tool-divider {
     display: none;
   }
-  #btn-copy-body {
+  /* 執筆画面: 縦書き/横書きボタンを消し、ルビ〜……を左寄せ、コピーを右寄せ */
+  body[data-view-mode="editor"] #btn-toggle-writing-mode {
+    display: none !important;
+  }
+  body[data-view-mode="editor"] #btn-copy-body {
     margin-left: auto;
+  }
+  /* プレビュー画面: ルビ〜コピーを消し、縦書き/横書きボタンのみ表示 */
+  body[data-view-mode="preview"] .editor-tools .tool-btn {
+    display: none !important;
+  }
+  body[data-view-mode="preview"] #btn-toggle-writing-mode {
+    display: inline-flex !important;
   }
 
   /* Prevent iOS Safari auto-zoom on text focus */

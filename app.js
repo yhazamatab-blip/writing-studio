@@ -870,6 +870,7 @@ function setMobileView(viewName) {
 function updateViewMode() {
   const proj = getCurrentProject();
   const mode = proj.viewMode || "split";
+  document.body.dataset.viewMode = mode;
   if (mode === "editor") {
     elements.editorPane.style.display = "flex";
     elements.previewPane.style.display = "none";
