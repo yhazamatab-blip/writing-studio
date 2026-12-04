@@ -882,6 +882,23 @@ function updateViewMode() {
     elements.editorPane.style.display = "flex";
     elements.previewPane.style.display = "flex";
   }
+
+  // スマホ版ツールバーの出し分け
+  const isMobile = window.innerWidth <= 768;
+  const toggleWritingBtn = document.getElementById("btn-toggle-writing-mode");
+  const toolBtns = document.querySelectorAll(".editor-tools .tool-btn");
+  if (isMobile) {
+    if (mode === "preview") {
+      if (toggleWritingBtn) toggleWritingBtn.style.display = "inline-flex";
+      toolBtns.forEach(b => b.style.display = "none");
+    } else {
+      if (toggleWritingBtn) toggleWritingBtn.style.display = "none";
+      toolBtns.forEach(b => b.style.display = "");
+    }
+  } else {
+    if (toggleWritingBtn) toggleWritingBtn.style.display = "";
+    toolBtns.forEach(b => b.style.display = "");
+  }
 }
 
 // Text Formatting Helpers
