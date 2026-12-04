@@ -699,6 +699,33 @@ function setupEventListeners() {
   document.getElementById("tool-dash").onclick = () => insertTextAtCursor("──");
   document.getElementById("tool-ellipsis").onclick = () => insertTextAtCursor("……");
 
+  const btnCopyBody = document.getElementById("btn-copy-body");
+  if (btnCopyBody) {
+    btnCopyBody.onclick = async () => {
+      const text = elements.editorTextarea ? elements.editorTextarea.value : "";
+      if (!text) return;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const tmp = document.createElement("textarea");
+          tmp.value = text;
+          tmp.style.position = "fixed";
+          tmp.style.opacity = "0";
+          document.body.appendChild(tmp);
+          tmp.select();
+          document.execCommand("copy");
+          document.body.removeChild(tmp);
+        }
+        const origHtml = btnCopyBody.innerHTML;
+        btnCopyBody.innerHTML = '<i class="ri-check-line"></i> コピー完了';
+        setTimeout(() => { btnCopyBody.innerHTML = origHtml; }, 1500);
+      } catch (err) {
+        alert("コピーに失敗しました: " + err.message);
+      }
+    };
+  }
+
   // Focus Mode Toggle
   document.getElementById("btn-focus-mode").onclick = toggleFocusMode;
 
